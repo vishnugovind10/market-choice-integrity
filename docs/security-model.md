@@ -1,0 +1,3 @@
+# Security model
+
+Evidence is canonicalized as compact, sorted-key UTF-8 JSON and hashed with SHA-256. Ed25519 signatures cover the 32-byte digest. Verification detects modifications after signing when the public key is trusted. Key identity, revocation, custody, timestamp authority, replay prevention and append-only storage are not implemented. Callers must bind attestations to a unique scope/run identifier and maintain trusted keys. A signature says who controlled a key signed bytes; it does not establish source truth, completeness or fairness. Do not place confidential supplier data in a public report.

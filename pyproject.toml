@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "market-choice-integrity"
+version = "0.1.0"
+description = "Evidence and assurance primitives for autonomous market choice"
+requires-python = ">=3.11"
+dependencies = ["pydantic>=2.7,<3", "cryptography>=42,<47"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.6", "mypy>=1.11"]
+demo = ["streamlit>=1.38"]
+
+[project.scripts]
+mci-demo = "market_integrity.demo:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
